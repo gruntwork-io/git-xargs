@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime/debug"
 
 	"github.com/gruntwork-io/git-xargs/cmd"
 	"github.com/gruntwork-io/git-xargs/common"
@@ -17,6 +18,16 @@ import (
 //
 // For more info, see: http://stackoverflow.com/a/11355611/483528
 var VERSION string
+
+func resolveVersion(releaseVersion string, buildInfo *debug.BuildInfo) string {
+	if releaseVersion != "" {
+		return releaseVersion
+	}
+	if buildInfo != nil && buildInfo.Main.Version != "" {
+		return buildInfo.Main.Version
+	}
+	return "(devel)"
+}
 
 var LogLevelFlag = cli.StringFlag{
 	Name:  "loglevel",
@@ -51,8 +62,8 @@ func setupApp() *cli.App {
 
 	app.Description = "git-xargs is a command-line tool (CLI) for making updates across multiple Github repositories with a single command."
 
-	// Set the version number from your app from the VERSION variable that is passed in at build time
-	app.Version = VERSION
+	buildInfo, _ := debug.ReadBuildInfo()
+	app.Version = resolveVersion(VERSION, buildInfo)
 
 	app.EnableBashCompletion = true
 
