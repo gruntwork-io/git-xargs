@@ -184,6 +184,14 @@ $ brew install git-xargs
    go get github.com/gruntwork-io/git-xargs@v0.0.5
    ```
 
+1. **Check the installed version**:
+
+   ```bash
+   git-xargs --version
+   ```
+
+   The command reports the release version when set, otherwise the version embedded by Go. If neither is available, it prints `(devel)`.
+
 ### Try it out!
 
 1. **Export a valid GitHub token**. See the guide on [Github personal access
