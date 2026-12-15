@@ -156,11 +156,13 @@ $ brew install git-xargs
    chmod u+x /usr/local/bin/git-xargs
    ```
 
-1. **Check it's working**. Run the version command to ensure everything is working properly:
+1. **Check it's working**. On builds with version reporting, run:
 
    ```bash
    git-xargs --version
    ```
+
+   For older builds such as `v0.0.5`, run `git-xargs --help` to verify the installation.
 
 ### Installation option 3: Run go install or go get
 
@@ -184,13 +186,15 @@ $ brew install git-xargs
    go get github.com/gruntwork-io/git-xargs@v0.0.5
    ```
 
-1. **Check the installed version**:
+1. **Check the installed version**. On builds with version reporting, run:
 
    ```bash
    git-xargs --version
    ```
 
    The command reports the release version when set, otherwise the version embedded by Go. If neither is available, it prints `(devel)`.
+
+   For older builds such as `v0.0.5`, run `git-xargs --help` to verify the installation.
 
 ### Try it out!
 
